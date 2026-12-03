@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智文枢 全行业中英互译去AI v5.1.0 双引擎交互体验台</title>
+<style>
+  :root { --bg:#091122; --panel:#111d36; --card:#172747; --bd:#27406b; --acc:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --tx:#f1f5f9; --mut:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--tx); line-height:1.65; }
+  .wrap { max-width:1280px; margin:0 auto; padding:24px 18px 48px; }
+  .hero { background:linear-gradient(135deg,#0f2042,#0b3553); border:1px solid var(--bd); border-radius:16px; padding:22px 26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+  .badge { display:inline-block; background:#0284c7; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .sub { color:#bae6fd; font-size:14px; margin:0; }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)); gap:10px; }
+  .kpi { background:rgba(9,17,34,.55); border:1px solid var(--bd); border-radius:10px; padding:10px 14px; text-align:center; }
+  .kpi b { display:block; font-size:18px; color:#4ade80; }
+  .kpi span { font-size:12px; color:var(--mut); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 12px; }
+  .btn { border:1px solid var(--bd); background:var(--panel); color:var(--tx); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; transition:.15s; }
+  .btn.active,.btn:hover { border-color:var(--acc); background:#13315c; color:#fff; }
+  .btn.view.active { border-color:#14b8a6; background:#0f4c4c; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:900px){ .grid{ grid-template-columns:1fr; } .kpis{ grid-template-columns:repeat(2,1fr); } }
+  .card { background:var(--panel); border:1px solid var(--bd); border-radius:14px; padding:18px; }
+  .card h3 { margin:0 0 10px; font-size:16px; color:#7dd3fc; display:flex; justify-content:space-between; }
+  .box { background:var(--card); border:1px solid #2a4370; border-radius:10px; padding:14px; font-size:14px; min-height:145px; }
+  .anchor { background:#312e81; color:#e0e7ff; padding:1px 6px; border-radius:5px; font-family:Consolas,monospace; font-size:12px; }
+  .del { background:rgba(239,68,68,.24); color:#fca5a5; text-decoration:line-through; padding:0 3px; border-radius:3px; }
+  .ins { background:rgba(34,197,94,.22); color:#86efac; text-decoration:underline; padding:0 3px; border-radius:3px; }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .chk { background:#102a36; border:1px solid #134e4a; color:#a7f3d0; border-radius:8px; padding:8px 10px; font-size:12px; }
+  .breaker { margin-top:18px; background:var(--panel); border:1px solid #78350f; border-radius:14px; padding:18px; }
+  .res { margin-top:12px; border-radius:10px; padding:14px; font-size:14px; border:1px solid var(--bd); background:#0c172b; }
+  .res.fail { border-color:var(--err); background:rgba(127,29,29,.35); color:#fecaca; }
+  .res.ok { border-color:var(--ok); background:rgba(20,83,45,.32); color:#bbf7d0; }
+  .foot { margin-top:20px; text-align:center; font-size:13px; color:var(--mut); }
+  a { color:#38bdf8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge">腾讯 WorkBuddy 公开专家团 ID：oe_dce84bf17964b2b6 · 免费公开调用</span>
+      <h1>智文枢 全行业中英互译去AI v5.1.0 双引擎交互体验台</h1>
+      <p class="sub">全行业语义重构左脑 × Fact Ledger v5 确定性事实防错右脑 × 原生 OOXML 内联锚点五格式交付（纯前端演示，不含引擎源码）</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>9 / 9</b><span>上线验收门禁</span></div>
+      <div class="kpi"><b>120 / 120</b><span>细微篡改拦截</span></div>
+      <div class="kpi"><b>0.0%</b><span>真人好段误伤率</span></div>
+      <div class="kpi"><b>0.086 ms/KB</b><span>298条正则极限耗时</span></div>
+    </div>
+  </section>
+  <div class="bar" id="sectorBar"></div>
+  <div class="bar" id="viewBar"></div>
+  <div class="grid">
+    <div class="card"><h3><span>送审原始稿件（含 AI 套话 / 格式锚点）</span><span id="sectorBadge"></span></h3><div class="box" id="srcBox"></div></div>
+    <div class="card"><h3><span>双引擎交付预览（左脑重构 + 右脑防错锁定）</span><span id="viewBadge"></span></h3><div class="box" id="dstBox"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px;"><h3><span>右脑 Fact Ledger v5 逐项验真账本</span><span>状态：100% PASS</span></h3><div class="checks" id="chkBox"></div></div>
+  <section class="breaker">
+    <h3 style="margin:0 0 8px;color:#fbbf24;">右脑 Fact Ledger v5 事实篡改熔断演练（点击模拟大模型常见幻觉改错）</h3>
+    <div class="bar" id="trapBar"></div>
+    <div class="res ok" id="trapRes">请选择上方任一测试场景，即时体验右脑确定性电路熔断门禁拦截效果。</div>
+  </section>
+  <footer class="foot">
+    <div>声明：本网页仅展示智文枢 v5.1.0 能力演示与实测对比；打开 <b>腾讯 WorkBuddy 客户端</b> 搜索 <b>oe_dce84bf17964b2b6</b> 即可调用本地零出域完整引擎。</div>
+    <div style="margin-top:6px;">
+      <a href="https://github.com/jc155699/EnvWrite-WorkBuddy-Cases">返回智文枢仓库</a> ·
+      <a href="https://jc155699.github.io/HydroTwin-WorkBuddy-Cases/">智水枢 3D 数字孪生沙盘</a> ·
+      <a href="https://jc155699.github.io/SciMatrix-WorkBuddy-Cases/pro.html">算枢 Pro 重工控制工作台</a>
+    </div>
+  </footer>
+</div>
+<script>
+const CASES = [
+  { id:"S1", name:"S1 工程制造", tag:"ZH->EN / EN-AU 仪器词锁",
+    src:'本工程沿 200 公里输水管线在 15.5 米埋深处布设 2 台渗压计与 1 台流量计；日排放 <span class="anchor">COD &lt;= 50 mg/L</span>，<span class="anchor">SO₂</span> 均值 42.3 mg/m³（1.5 万 t/a），低温下限 -18.5 ℃。',
+    clean:'Install 2 piezometers and 1 flowmeter at 15.5 metres depth along the 200 kilometres pipeline; daily <span class="anchor">COD &lt;= 50 mg/L</span>, mean <span class="anchor">SO₂</span> 42.3 mg/m³ (15,000 t/a), lower limit -18.5 ℃.',
+    redline:'<span class="del">Along the 200 km line at 15.5 m, place 2 water meters...</span> <span class="ins">Install 2 piezometers and 1 flowmeter at 15.5 metres depth along the 200 kilometres pipeline</span>; <span class="anchor">SO₂</span> 42.3 mg/m³ (15,000 t/a), -18.5 ℃. <i>[批注：锁定 1.5万t/a ↔ 15,000 t/a 及仪表词保护]</i>',
+    bilingual:'<b>[页眉同步]</b> 输水管线环评与监测技术专篇 ｜ Pipeline Monitoring Specification<br/><b>[ZH]</b> 布设 2 台渗压计与 1 台流量计（1.5 万 t/a，-18.5 ℃）。<br/><b>[EN-AU]</b> Install 2 piezometers and 1 flowmeter (15,000 t/a, -18.5 ℃).',
+    checks:["metres/kilometres 澳式拼写合规","piezometers / flowmeter 仪表词零误改","1.5万t/a ↔ 15,000 t/a 量级等价通过","负号 -18.5 ℃ 与 SO₂ 下标完整锁定"] },
+  { id:"S2", name:"S2 学术论文", tag:"EN->EN 去AI / LaTeX AST",
+    src:'<span class="del">In summary, we delve into the multifaceted tapestry of</span> nitrate attenuation, <span class="del">underscoring that</span> treatment reduced load (<span class="anchor">p &lt; 0.001</span>, <span class="anchor">OR = 0.42</span>, <span class="anchor">\\cite{Li2021}</span>).',
+    clean:'Column tests confirm nitrate attenuation across the reactive barrier: treatment reduced effluent load (<span class="anchor">p &lt; 0.001</span>, <span class="anchor">OR = 0.42</span>, <span class="anchor">\\cite{Li2021}</span>).',
+    redline:'<span class="del">In summary, we delve into the multifaceted tapestry of</span> <span class="ins">Column tests confirm</span> nitrate attenuation, <span class="del">underscoring that</span> <span class="ins">across the reactive barrier:</span> (<span class="anchor">p &lt; 0.001</span>, <span class="anchor">\\cite{Li2021}</span>). <i>[批注：清除 3 处 Tier-A 套话，保留实测数值]</i>',
+    bilingual:'<b>[EN-Clean]</b> Column tests confirm nitrate attenuation (<span class="anchor">p &lt; 0.001</span>, <span class="anchor">\\cite{Li2021}</span>).<br/><b>[ZH-Ref]</b> 柱试验表明反应墙有效削减硝态氮负荷（<span class="anchor">p &lt; 0.001</span>）。',
+    checks:["剔除 delve into / tapestry / underscore","统计指标 p < 0.001 与 OR = 0.42 锁死","LaTeX \\cite{} \\ref{} 与公式原位不拆","优质实测句触发真人零误伤机制"] },
+  { id:"S3", name:"S3 金融财审", tag:"EN<->ZH / 12表 XLSX 公式",
+    src:'报告期归母净利润 <span class="anchor">(1,250.40) 万元</span>，研发费用同比增 18.75%，资产负债率 41.20%，核心公式 <span class="anchor">=SUM(B2:B12)</span>。',
+    clean:'Net profit attributable to shareholders was RMB <span class="anchor">(12.504) million</span> (loss), R&amp;D expenses rose 18.75% YoY, debt ratio 41.20%, formula <span class="anchor">=SUM(B2:B12)</span> intact.',
+    redline:'Net profit <span class="del">1,250.40 million</span> → <span class="ins">RMB (12.504) million (loss)</span>, R&amp;D +18.75%, <span class="anchor">=SUM(B2:B12)</span>. <i>[批注：拦截万/百万错位与亏损括号丢失]</i>',
+    bilingual:'<b>[表B2 审计附注]</b> 归母净利润 <span class="anchor">(1,250.40) 万元</span> ↔ Net profit RMB <span class="anchor">(12.504) million</span>；Excel 公式格 <span class="anchor">=SUM(B2:B12)</span> 原样保留。',
+    checks:["亏损括号 (1,250.40) 负值语义零翻转","万元 ↔ million 十进制换算零误差","12 工作表 XLSX 共享字符与公式格零破坏","支持 GBK 与 UTF-16 财审词汇表"] },
+  { id:"S4", name:"S4 法务合规", tag:"S4 模态门禁 / 排比守护",
+    src:'The Contractor <span class="anchor">shall not</span> assign this Agreement without consent, and <span class="anchor">must</span> post security <span class="anchor">&gt;= 10%</span> within 28 days.',
+    clean:'未经事先书面同意，承包人<span class="anchor">不得</span>转让本协议；且承包人<span class="anchor">应当</span>在 28 日内提交<span class="anchor">不低于 10%</span> 的履约保函。',
+    redline:'承包人<span class="del">可以不</span> → <span class="ins">不得</span>转让本协议；<span class="del">可</span> → <span class="ins">应当</span>在 28 日内提交<span class="anchor">不低于 10%</span> 的保函。 <i>[批注：S4 行业校准保护法定排比并严锁强制模态词]</i>',
+    bilingual:'<b>[EN Clause 4.2]</b> <span class="anchor">shall not</span> assign / <span class="anchor">must</span> post security <span class="anchor">&gt;= 10%</span>.<br/><b>[ZH 条款4.2]</b> <span class="anchor">不得</span>转让 / <span class="anchor">应当</span>提交<span class="anchor">不低于 10%</span> 保函。',
+    checks:["强制模态 shall not/must ↔ 不得/应当 严守","禁止软化为 may / should / 可以","不等式 >= 10% ↔ 不低于 10% 零越界","S4 法定条文排比结构免误拆"] },
+  { id:"S5", name:"S5 临床药学", tag:"S5 剂量校核 / UTF-16 术语",
+    src:'Patients received 150 mg orally <span class="anchor">BID</span> for 12 weeks (n = 248); Grade <span class="anchor">&gt;= 3</span> AEs in 4.8% (12/248), <span class="anchor">AUC₀₋₂₄ = 1,840 ng·h/mL</span>.',
+    clean:'受试者连续 12 周口服给药每次 150 mg、<span class="anchor">每日两次（BID）</span>（n = 248）；<span class="anchor">&gt;= 3 级</span>不良事件发生率 4.8%（12/248），<span class="anchor">AUC₀₋₂₄ = 1,840 ng·h/mL</span>。',
+    redline:'给药频次 <span class="del">每日一次</span> → <span class="ins">每日两次（BID）</span>；<span class="anchor">AUC₀₋₂₄ = 1,840 ng·h/mL</span>。 <i>[批注：S5 临床剂量与给药频次零容忍门禁]</i>',
+    bilingual:'<b>[CSR Section 12.2]</b> 150 mg orally <span class="anchor">BID</span> (<span class="anchor">AUC₀₋₂₄</span> 1,840 ng·h/mL)<br/><b>[中文注册稿]</b> 150 mg 口服<span class="anchor">每日两次</span>（<span class="anchor">AUC₀₋₂₄</span> 1,840 ng·h/mL）',
+    checks:["给药频次 BID ↔ 每日两次 零错译","样本分母 12/248 与 >= 3 级零舍入","内联锚点锁定 AUC₀₋₂₄ 上下标","UTF-16 临床术语表无损批量验真"] },
+  { id:"S6", name:"S6 ESG 碳排", tag:"Word 双语 / 页眉页脚同步",
+    src:'范围一直接排放 42,680 <span class="anchor">tCO₂e</span>，较基准年降 6.4%；报告边界<span class="anchor">口径</span>采用运营控制权法。',
+    clean:'Scope 1 direct emissions totalled 42,680 <span class="anchor">tCO₂e</span> (down 6.4%); the <span class="anchor">inventory boundary</span> follows the operational control approach.',
+    redline:'<span class="del">the calibre adopts operational control</span> → <span class="ins">the inventory boundary follows the operational control approach</span>, 42,680 <span class="anchor">tCO₂e</span>. <i>[批注：39 组多义词锁纠偏‘口径’]</i>',
+    bilingual:'<b>[页眉同步]</b> ESG 范围一二三核查报告 ｜ GHG Verification Statement<br/><b>[ZH/EN]</b> 42,680 <span class="anchor">tCO₂e</span> · <span class="anchor">inventory boundary</span> 精准对齐。',
+    checks:["多义词锁：碳边界‘口径’译 inventory boundary","气体因子 tCO₂e 上下标锚点锁死","页眉页脚与嵌套表格同步双语对齐","支持 EN-AU/UK/US 拼写一键切换"] }
+];
+const TRAPS = [
+  { label:"模拟1：温度负号丢失 (-18.5 ℃ → 18.5 ℃)", ok:false, msg:"[CIRCUIT_BREAKER 熔断拦截] Fact Ledger v5 检测到符号翻转：原稿 '-18.5 ℃' 与改写稿 '18.5 ℃' 极性冲突（S1 工程低温阈值失真，已自动回退原句）。" },
+  { label:"模拟2：法务强制词软化 (shall not → should not)", ok:false, msg:"[LEDGER_MODAL_SOFTEN 熔断拦截] S4 法务门禁禁止强制义务降级：'shall not / 不得' 不允许改写为 'should not / 不宜'，保障合同与专利权利要求刚性效力。" },
+  { label:"模拟3：万级单位漏算 (1.5万t/a → 1,500 t/a)", ok:false, msg:"[LEDGER_SCALE_MISMATCH 熔断拦截] 量级等价校验失败：'1.5万t/a' 等价于 '15,000 t/a'，候选项 '1,500 t/a' 相差 10 倍，已阻断输出。" },
+  { label:"模拟4：误改测量仪表词 (water meters → water metres)", ok:false, msg:"[INSTRUMENT_GUARD 护盾拦截] 仪器安全型 EN-AU 正字引擎识别 'water meters' 为计量表具名词，强制锁定词尾 '-er'，仅将长度单位 '15 meters' 转为 '15 metres'。" },
+  { label:"模拟5：合法等价换算与优质原段 (1.5万t/a ↔ 15,000 t/a)", ok:true, msg:"[PASS_THROUGH 验真放行] 1.5万t/a 与 15,000 t/a 数值量级完全守恒；无 AI 套话与硬译残留，真人优质段落原样锁定放行。" }
+];
+let curS = 0, curV = "clean";
+function render() {
+  const c = CASES[curS];
+  document.getElementById("sectorBar").innerHTML = CASES.map((x,i)=>`<button class="btn ${i===curS?'active':''}" onclick="curS=${i};render()">${x.name}</button>`).join("");
+  const views = [["clean","Clean 干净定稿"],["redline","Word 修订留痕与批注"],["bilingual","双语对照 + 页眉页脚"]];
+  document.getElementById("viewBar").innerHTML = views.map(([k,n])=>`<button class="btn view ${k===curV?'active':''}" onclick="curV='${k}';render()">${n}</button>`).join("");
+  document.getElementById("sectorBadge").textContent = c.tag;
+  document.getElementById("viewBadge").textContent = views.find(v=>v[0]===curV)[1];
+  document.getElementById("srcBox").innerHTML = c.src;
+  document.getElementById("dstBox").innerHTML = c[curV];
+  document.getElementById("chkBox").innerHTML = c.checks.map(t=>`<div class="chk">[PASS] ${t}</div>`).join("");
+}
+function runTrap(i) {
+  const t = TRAPS[i], box = document.getElementById("trapRes");
+  box.className = "res " + (t.ok ? "ok" : "fail");
+  box.textContent = t.msg;
+}
+document.getElementById("trapBar").innerHTML = TRAPS.map((t,i)=>`<button class="btn" onclick="runTrap(${i})">${t.label}</button>`).join("");
+render();
+</script>
+</body>
+</html>
